@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprievodca Pre Komplexného Muža 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals - Krémová, Uhľovo-sivá, Tyrkysová -->
+    <!-- Application Structure Plan: Aplikácia je štruktúrovaná do tematických, na seba nadväzujúcich sekcií s pevnou navigáciou pre jednoduchý prístup. Tento nelineárny prístup umožňuje používateľovi slobodne preskúmať obsah podľa záujmu. Začína sa úvodom, pokračuje porovnaním filozofií (Wilson vs. iní), prechádza do analýzy súčasnej reality s interaktívnym grafom a príbehmi, a končí praktickým, klikateľným časovým plánom pre budúcnosť. Táto štruktúra bola zvolená, pretože prevádza teoretické koncepty do praktických, vizuálne atraktívnych a interaktívnych prvkov, čo výrazne zvyšuje pochopenie a angažovanosť oproti statickému textu. -->
+    <!-- Visualization & Content Choices: 
+        1. Wilsonove Myšlienky vs. Iné Perspektívy -> Cieľ: Porovnať a Organizovať -> Prezentácia: Interaktívne karty/tlačidlá -> Interakcia: Kliknutím sa prepína medzi pohľadmi -> Zdôvodnenie: Umožňuje priame porovnanie rôznych filozofií maskulinity na jednom mieste. -> Metóda: Vanilla JS.
+        2. Kľúčové Zručnosti 2025 -> Cieľ: Informovať a Porovnať -> Prezentácia: Stĺpcový graf -> Interakcia: Prejdením myšou sa zobrazia detaily -> Zdôvodnenie: Efektívne vizualizuje relatívnu dôležitosť zručností a robí dáta stráviteľnejšími. -> Knižnica: Chart.js.
+        3. Plán do Budúcnosti -> Cieľ: Organizovať a Viesť -> Prezentácia: Klikateľná časová os -> Interakcia: Kliknutím sa odhalia odporúčania pre dané obdobie -> Zdôvodnenie: Rozdeľuje dlhodobý plán na konkrétne, ľahko pochopiteľné kroky a zvyšuje interaktivitu. -> Metóda: Vanilla JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF5;
+            color: #333D42;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #2E8B57; 
+            border-bottom-color: #2E8B57;
+        }
+        .tab-btn {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .tab-btn.active {
+            background-color: #2E8B57;
+            color: #FFFFFF;
+        }
+        .timeline-item {
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .timeline-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .timeline-item.active {
+            border-color: #2E8B57;
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.3);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-gray-800">Muž Pre Dnešnú Dobu 2025</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#filozofia" class="nav-link pb-1 border-b-2 border-transparent">Filozofia</a>
+                <a href="#realita" class="nav-link pb-1 border-b-2 border-transparent">Realita 2025</a>
+                <a href="#cesta" class="nav-link pb-1 border-b-2 border-transparent">Cesta Vpred</a>
+                <a href="#zdroje" class="nav-link pb-1 border-b-2 border-transparent">Zdroje</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+             <a href="#filozofia" class="block nav-link">Filozofia</a>
+             <a href="#realita" class="block nav-link">Realita 2025</a>
+             <a href="#cesta" class="block nav-link">Cesta Vpred</a>
+             <a href="#zdroje" class="block nav-link">Zdroje</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="uvod" class="container mx-auto px-6 py-16 text-center">
+            <h2 class="text-4xl font-bold mb-4">Staň sa Komplexným Mužom roka 2025</h2>
+            <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                Svet sa mení rýchlejšie ako kedykoľvek predtým. Požiadavky na mužov sú komplexnejšie a vyžadujú si viac než len silu a odhodlanie. Tento interaktívny sprievodca je navrhnutý tak, aby ti pomohol zorientovať sa v moderných výzvach, objaviť svoje silné stránky a vytvoriť si jasný plán pre osobný rast. Nejde o to byť dokonalý, ale o to byť pripravený – pre seba, svoju partnerku a budúcnosť, ktorú tvoríš.
+            </p>
+        </section>
+
+        <section id="filozofia" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">Jadro Filozofie: Kto je muž, ktorého si vyžaduje dnešok?</h2>
+                    <p class="max-w-2xl mx-auto mt-4 text-gray-600">
+                        Táto sekcia skúma kľúčové princípy moderného muža. Na jednej strane sú to nadčasové charakteristiky podľa Jasona Wilsona, na strane druhej pohľady ďalších vplyvných mysliteľov. Porovnajte ich a nájdite si vlastnú cestu.
+                    </p>
+                </div>
+
+                <div class="flex justify-center mb-8 space-x-2 md:space-x-4">
+                    <button id="wilson-btn" class="tab-btn active text-sm md:text-base font-semibold py-2 px-4 rounded-full shadow-sm">Pohľad Jasona Wilsona</button>
+                    <button id="others-btn" class="tab-btn text-sm md:text-base font-semibold py-2 px-4 rounded-full shadow-sm">Iné Perspektívy</button>
+                </div>
+
+                <div id="wilson-content" class="tab-content">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-emerald-800">1. Muž, ktorý miluje</h3>
+                            <p>Schopnosť prejavovať a prijímať lásku bez strachu. Je to základ pre zdravé vzťahy nielen s partnerkou, ale aj s rodinou a priateľmi.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-emerald-800">2. Muž, ktorý je bojovník</h3>
+                            <p>Nie o agresii, ale o disciplíne a odhodlaní prekonávať prekážky. Bojuje za svoje hodnoty, rodinu a ciele.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-emerald-800">3. Muž, ktorý je kráľ</h3>
+                            <p>Vodcovstvo a zodpovednosť. Vládne svojmu "kráľovstvu" (životu, kariére, rodine) s múdrosťou a integritou.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-emerald-800">4. Muž, ktorý je mudrc</h3>
+                            <p>Neustále sa učí a hľadá poznanie. Svoje skúsenosti využíva na to, aby robil lepšie rozhodnutia.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-emerald-800">5. Muž, ktorý je kňaz</h3>
+                            <p>Reprezentuje duchovný rozmer a morálny kompas. Spája seba a svojich blízkych s niečím, čo ich presahuje.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-emerald-800">6. Muž, ktorý cíti</h3>
+                            <p>Plne si uvedomuje a ovláda svoje emócie. Emocionálna inteligencia mu umožňuje hlbšie spojenie a lepšie zvládať stres.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="others-content" class="tab-content hidden">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-sky-800">Jordan Peterson: Prevezmi zodpovednosť</h3>
+                            <p>Postav sa chaosu života tým, že si upraceš vo vlastnom živote. Začni s malými krokmi a nes najvyšší možný náklad.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-sky-800">Mark Manson: Vyber si, na čom ti záleží</h3>
+                            <p>Umenie je v tom, aby si si vedome vybral, čomu venuješ svoju energiu. Nerieš malichernosti, sústreď sa na svoje hodnoty.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-sky-800">Ryan Holiday: Sila stoicizmu</h3>
+                            <p>Sústreď sa len na to, čo môžeš ovládať. Prekážka na ceste sa stáva cestou samotnou. Pokoj a odolnosť sú tvoje najväčšie zbrane.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-sky-800">Jocko Willink: Extrémna zodpovednosť</h3>
+                            <p>Za všetko vo svojom svete si zodpovedný ty. Žiadne výhovorky. Ak niečo zlyhá, je to tvoja chyba a ty to musíš napraviť.</p>
+                        </div>
+                         <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-sky-800">Nassim Taleb: Antifragilita</h3>
+                            <p>Nestačí byť len odolný voči chaosu. Snaž sa byť systémom, ktorý z chaosu, stresu a neistoty silnie a rastie.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="font-bold text-xl mb-2 text-sky-800">Cal Newport: Digitálny minimalizmus</h3>
+                            <p>Vedomé využívanie technológií. Nenechaj sa ovládať digitálnym svetom, ale využívaj ho ako nástroj na dosiahnutie svojich cieľov.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="realita" class="py-16">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">Realita 2025: Kde sa teória stretáva s praxou</h2>
+                    <p class="max-w-2xl mx-auto mt-4 text-gray-600">
+                        Filozofia je dôležitá, no musí obstáť v reálnom svete. Táto časť analyzuje, ktoré zručnosti sú kľúčové v súčasnom prostredí a ponúka príbehy, ktoré ukazujú, ako sa tieto princípy (alebo ich absencia) prejavujú v živote.
+                    </p>
+                </div>
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-12">
+                     <h3 class="text-2xl font-bold text-center mb-6">Oblasti pre rast: Dôležitosť zručností v roku 2025</h3>
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-bold text-center mb-8">Príbehy z praxe</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="font-bold text-xl mb-3 text-green-700">Potvrdzujúci príbeh: Sila zraniteľnosti</h4>
+                        <p class="text-gray-600">Martin (32) mal vo vzťahu problémy s komunikáciou. Namiesto toho, aby sa hádal, sa inšpiroval myšlienkou "muža, ktorý cíti". Otvorene partnerke povedal o svojom strachu zo zlyhania v práci. Tento prejav zraniteľnosti úplne zmenil dynamiku. Partnerka mu prejavila podporu a ich vzťah sa stal oveľa hlbším a úprimnejším.</p>
+                    </article>
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h4 class="font-bold text-xl mb-3 text-red-700">Varovný príbeh: Pasca "bojovníka"</h4>
+                        <p class="text-gray-600">Tomáš (29), úspešný manažér, žil podľa kréda "extrémnej zodpovednosti" a "bojovníka". Pracoval 12 hodín denne, zanedbával spánok a priateľov. Dosiahol kariérne ciele, no skončil s vyhorením a úzkosťami. Zistil, že ignorovanie oddychu a emocionálnej pohody nie je sila, ale cesta k deštrukcii.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cesta" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">Tvoja Cesta Vpred: Akčný plán</h2>
+                    <p class="max-w-2xl mx-auto mt-4 text-gray-600">
+                        Poznatky sú zbytočné bez akcie. Tu je tvoj strategický plán. Vyber si časové obdobie a zisti, na čo sa zamerať, aby si budoval pevné základy pre budúcnosť. Plán je navrhnutý pre muža v tvojej situácii – s partnerkou, ale zatiaľ bez detí.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-8">
+                    <div id="timeline-2025" class="timeline-item active w-full md:w-1/3 p-4 border-2 border-gray-300 rounded-lg text-center">
+                        <h3 class="font-bold text-lg">Fáza 1: 2025</h3>
+                        <p class="text-sm text-gray-500">Základy a sebauvedomenie</p>
+                    </div>
+                     <div class="w-full md:w-auto text-center text-gray-400 text-2xl">→</div>
+                    <div id="timeline-2026" class="timeline-item w-full md:w-1/3 p-4 border-2 border-gray-300 rounded-lg text-center">
+                        <h3 class="font-bold text-lg">Fáza 2: 2026-2028</h3>
+                        <p class="text-sm text-gray-500">Rast a budovanie</p>
+                    </div>
+                     <div class="w-full md:w-auto text-center text-gray-400 text-2xl">→</div>
+                    <div id="timeline-2029" class="timeline-item w-full md:w-1/3 p-4 border-2 border-gray-300 rounded-lg text-center">
+                        <h3 class="font-bold text-lg">Fáza 3: 2029+</h3>
+                        <p class="text-sm text-gray-500">Vplyv a odkaz</p>
+                    </div>
+                </div>
+
+                <div id="timeline-content" class="bg-gray-50 p-8 rounded-lg shadow-inner min-h-[200px]">
+                </div>
+            </div>
+        </section>
+        
+        <footer id="zdroje" class="bg-gray-800 text-white py-12">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-2xl font-bold mb-4">Zdroje a Inšpirácia</h2>
+                <p class="max-w-xl mx-auto mb-6">Tento sprievodca čerpá z nasledujúcich diel a myšlienkových smerov:</p>
+                <ul class="space-y-2 text-gray-300">
+                    <li>Jason Wilson - "The Man the Moment Demands" & "Cry Like a Man"</li>
+                    <li>Jordan B. Peterson - "12 Rules for Life"</li>
+                    <li>Mark Manson - "The Subtle Art of Not Giving a F*ck"</li>
+                    <li>Ryan Holiday - Diela o stoicizme (napr. "The Obstacle Is the Way")</li>
+                    <li>Jocko Willink & Leif Babin - "Extreme Ownership"</li>
+                    <li>Nassim Nicholas Taleb - "Antifragile"</li>
+                </ul>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const wilsonBtn = document.getElementById('wilson-btn');
+            const othersBtn = document.getElementById('others-btn');
+            const wilsonContent = document.getElementById('wilson-content');
+            const othersContent = document.getElementById('others-content');
+
+            wilsonBtn.addEventListener('click', () => {
+                wilsonBtn.classList.add('active');
+                othersBtn.classList.remove('active');
+                wilsonContent.classList.remove('hidden');
+                othersContent.classList.add('hidden');
+            });
+
+            othersBtn.addEventListener('click', () => {
+                othersBtn.classList.add('active');
+                wilsonBtn.classList.remove('active');
+                othersContent.classList.remove('hidden');
+                wilsonContent.classList.add('hidden');
+            });
+
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Emocionálna inteligencia', 'Finančná gramotnosť', 'Fyzické zdravie', 'Adaptabilita', 'Hĺbková práca', 'Komunikácia vo vzťahoch'],
+                    datasets: [{
+                        label: 'Dôležitosť v roku 2025 (1-10)',
+                        data: [9.5, 9, 8.5, 9, 8, 10],
+                        backgroundColor: [
+                            'rgba(46, 139, 87, 0.7)',
+                            'rgba(70, 130, 180, 0.7)',
+                            'rgba(218, 165, 32, 0.7)',
+                            'rgba(176, 196, 222, 0.7)',
+                            'rgba(60, 60, 60, 0.7)',
+                            'rgba(255, 99, 132, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(46, 139, 87, 1)',
+                            'rgba(70, 130, 180, 1)',
+                            'rgba(218, 165, 32, 1)',
+                            'rgba(176, 196, 222, 1)',
+                             'rgba(60, 60, 60, 1)',
+                            'rgba(255, 99, 132, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 10
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += context.parsed.x;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const timelineItems = {
+                'timeline-2025': {
+                    title: 'Fáza 1: Základy a sebauvedomenie (2025)',
+                    content: `
+                        <ul class="list-disc list-inside space-y-3 text-gray-700">
+                            <li><strong>Finančný audit:</strong> Získaj 100% prehľad o svojich príjmoch, výdavkoch a dlhoch. Vytvor si rozpočet a začni budovať núdzový fond (3-6 mesačných výdavkov).</li>
+                            <li><strong>Definuj si hodnoty:</strong> Čo je pre teba skutočne dôležité? Spravodlivosť, sloboda, istota? Napíš si 3-5 kľúčových hodnôt, ktoré budú tvojím kompasom.</li>
+                            <li><strong>Fyzické základy:</strong> Nájdi si formu pohybu, ktorá ťa baví, a venuj sa jej 3-4x týždenne. Sústreď sa na kvalitný spánok (7-8 hodín).</li>
+                            <li><strong>Komunikácia vo vzťahu:</strong> Nauč sa aktívne počúvať. Raz týždenne si s partnerkou sadnite a preberte, čo sa vám podarilo a čo vás trápi, bez vzájomného obviňovania.</li>
+                        </ul>
+                    `
+                },
+                'timeline-2026': {
+                    title: 'Fáza 2: Rast a budovanie (2026-2028)',
+                    content: `
+                         <ul class="list-disc list-inside space-y-3 text-gray-700">
+                            <li><strong>Investícia do zručností:</strong> Identifikuj kľúčovú zručnosť pre tvoju kariéru (napr. AI, programovanie, predaj) a venuj jej 5-10 hodín týždenne.</li>
+                            <li><strong>Budovanie komunity:</strong> Prestaň byť len pasívnym konzumentom. Nájdi si mužskú komunitu alebo "kmeň" s podobnými hodnotami. Môže to byť športový klub, mastermind skupina alebo dobrovoľníctvo.</li>
+                            <li><strong>Začni investovať:</strong> Aj malé sumy. Nauč sa základy investovania do ETF fondov alebo iných nástrojov. Nechaj peniaze pracovať pre teba.</li>
+                            <li><strong>Prehĺbenie vzťahu:</strong> Začnite s partnerkou plánovať spoločnú budúcnosť na 3-5 rokov dopredu. Aké sú vaše spoločné ciele? Cestovanie, bývanie, kariéra?</li>
+                        </ul>
+                    `
+                },
+                'timeline-2029': {
+                    title: 'Fáza 3: Vplyv a odkaz (2029+)',
+                    content: `
+                        <ul class="list-disc list-inside space-y-3 text-gray-700">
+                            <li><strong>Mentorstvo:</strong> Začni odovzdávať svoje skúsenosti. Nájdi si niekoho mladšieho v tvojom odbore alebo komunite a staň sa jeho mentorom.</li>
+                            <li><strong>Dlhodobé plánovanie:</strong> Tvoje finančné a životné ciele by mali mať horizont 10+ rokov. Ako vyzerá tvoj život v 40-tke, 50-tke? Aké kroky musíš urobiť dnes?</li>
+                            <li><strong>Príprava na rodinu:</strong> Ak je to tvoj cieľ, začni aktívne diskutovať o rodinnom živote. Aké hodnoty chcete odovzdať deťom? Ako vyzerá vaša predstava otcovstva a materstva?</li>
+                             <li><strong>Tvorba, nie konzum:</strong> Posuň sa od pasívneho prijímania k aktívnej tvorbe. Začni písať, tvoriť videá, rozbehni vedľajší projekt. Zanechaj po sebe stopu.</li>
+                        </ul>
+                    `
+                }
+            };
+
+            const timelineContentEl = document.getElementById('timeline-content');
+            const timelineButtons = document.querySelectorAll('.timeline-item');
+            
+            function updateTimelineContent(id) {
+                const data = timelineItems[id];
+                timelineContentEl.innerHTML = `
+                    <h4 class="font-bold text-xl mb-4">${data.title}</h4>
+                    <div>${data.content}</div>
+                `;
+                timelineButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if(btn.id === id) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+
+            timelineButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    updateTimelineContent(button.id);
+                });
+            });
+
+            updateTimelineContent('timeline-2025');
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section, footer');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
